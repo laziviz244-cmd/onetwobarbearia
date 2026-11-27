@@ -44,9 +44,10 @@ const MONTH_LABELS = [
 
 function generateWeekDays(): { day: string; date: string; full: string; monthLabel: string }[] {
   const today = startOfDay(new Date());
+  const endDate = new Date(Math.max(addDays(today, 13).getTime(), new Date(2026, 11, 31).getTime()));
   const days: { day: string; date: string; full: string; monthLabel: string }[] = [];
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; addDays(today, i) <= endDate; i++) {
     const d = addDays(today, i);
     const dow = getDay(d); // 0=Sun
     if (dow === 0) continue; // skip Sunday

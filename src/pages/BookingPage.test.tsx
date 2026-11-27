@@ -1,6 +1,6 @@
-import { fireEvent, render, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import BookingPage from "./BookingPage";
 
 const fullVisibleSlots = [
@@ -48,16 +48,28 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 vi.mock("@/lib/onesignal", () => ({ tagOneSignalUser: vi.fn() }));
 
+const { listReservedTimes } = vi.hoisted(() => ({ listReservedTimes: vi.fn() }));
+vi.mock("@/lib/appointments-api", () => ({
+  appointmentsApi: { listReservedTimes },
+}));
+
 describe("BookingPage agenda cheia", () => {
   beforeEach(() => {
-    vi.setSystemTime(new Date("2026-04-29T13:00:00"));
+    vi.setSystemTime(new Date("2026-11-27T13:00:00"));
+    listReservedTimes.mockReset().mockResolvedValue({ times: [] });
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
   });
 
   it("desabilita a seleção de horários e exibe a mensagem de Agenda Completa", async () => {
     vi.setSystemTime(new Date("2026-05-01T13:00:00"));
+    listReservedTimes.mockResolvedValue({ times: fullVisibleSlots });
 
     const { findByText, getByText, queryByText } = render(
-      <MemoryRouter initialEntries={["/agendar?servico=Corte"]}>
+      <MemoryRouter initialEntries={["/agendar?servico=Corte&barbeiro=OneTwo"]}>
         <BookingPage />
       </MemoryRouter>
     );
@@ -71,20 +83,27 @@ describe("BookingPage agenda cheia", () => {
     expect(queryByText(/Confirmar via WhatsApp/i)).not.toBeInTheDocument();
   });
 
-  it("bloqueia agendamento de segunda a quinta e atalha para a próxima sexta", async () => {
-    const { findByText, getByText, queryByText } = render(
-      <MemoryRouter initialEntries={["/agendar?servico=Corte"]}>
+  it("permite selecionar e agendar em 31/12/2026 além do limite anterior de 14 dias", async () => {
+    const { getByRole, getByText } = render(
+      <MemoryRouter initialEntries={["/agendar?servico=Corte&barbeiro=OneTwo"]}>
         <BookingPage />
       </MemoryRouter>
     );
 
-    expect(await findByText(/Meios de semana atendemos exclusivamente por ordem de chegada/i)).toBeInTheDocument();
-    expect(queryByText("14:00")).not.toBeInTheDocument();
+    fireEvent.click(getByRole("button", { name: "Qui 31" }));
+    await waitFor(() => expect(listReservedTimes).toHaveBeenCalledWith("2026-12-31", "OneTwo"));
+    fireEvent.click(getByRole("button", { name: "08:00" }));
+    expect(getByText("Dezembro 2026")).toBeInTheDocument();
+    expect(getByRole("button", { name: "Agendar via WhatsApp · 08:00" })).toBeEnabled();
+  });
 
-    fireEvent.click(getByText("Agendar para o Final de Semana"));
-
-    await waitFor(() => expect(queryByText(/ordem de chegada/i)).not.toBeInTheDocument());
-    expect(getByText("Horários disponíveis")).toBeInTheDocument();
-    expect(getByText("08:00")).toBeInTheDocument();
+  it("continua ocultando todos os domingos até 31/12/2026", () => {
+    const { queryByRole, getAllByRole } = render(
+      <MemoryRouter initialEntries={["/agendar?servico=Corte&barbeiro=OneTwo"]}>
+        <BookingPage />
+      </MemoryRouter>
+    );
+    expect(queryByRole("button", { name: /^Dom / })).not.toBeInTheDocument();
+    expect(getAllByRole("button", { name: /^(Seg|Ter|Qua|Qui|Sex|Sáb) \d{2}$/ })).toHaveLength(30);
   });
 });
