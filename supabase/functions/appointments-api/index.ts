@@ -32,10 +32,8 @@ Deno.serve(async (req) => {
 
   try {
     const { action, ...params } = await req.json()
-    // Client identity: long, opaque, generated locally and persisted in localStorage.
-    // Used to scope read/update/delete to the owner. Not a replacement for real auth,
-    // but ensures one user_id cannot trivially read/modify another's data without
-    // possessing that user_id string.
+    // Legacy client identity is the username/guest name stored by the app.
+    // Keep exact owner matching; this identifier is not verified authentication.
     const userId = req.headers.get('x-user-id') || ''
 
     switch (action) {
@@ -64,7 +62,7 @@ Deno.serve(async (req) => {
 
       // Owner-scoped list. Requires x-user-id header to match the rows' user_id.
       case 'list_mine': {
-        if (!userId || userId.length < 4) return jsonResponse({ error: 'Sessão inválida' }, 401)
+        if (!userId.trim()) return jsonResponse({ error: 'Sessão inválida' }, 401)
         const { data, error } = await supabase
           .from('appointments')
           .select('*')
