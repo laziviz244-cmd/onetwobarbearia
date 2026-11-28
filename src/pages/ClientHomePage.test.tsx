@@ -28,12 +28,12 @@ describe("Serviços disponíveis para agendamento", () => {
     expect(navigate).toHaveBeenCalledWith("/agendar?servico=Corte%20%2B%20Sobrancelha&barbeiro=OneTwo");
   });
 
-  it("oferece Botox a partir de R$ 50,00 e envia Botox ao agendamento", () => {
+  it("oferece Botox (Desondulador) a partir de R$ 50,00 e envia o serviço ao agendamento", () => {
     const { getByRole } = render(<MemoryRouter><ClientHomePage /></MemoryRouter>);
     fireEvent.click(getByRole("button", { name: "Black Black" }));
     const service = getByRole("button", { name: /Botox/ });
     expect(within(service).getByText("A partir de R$ 50,00")).toBeInTheDocument();
     fireEvent.click(service);
-    expect(navigate).toHaveBeenCalledWith("/agendar?servico=Botox&barbeiro=Black");
+    expect(navigate).toHaveBeenCalledWith("/agendar?servico=Botox%20(Desondulador)&barbeiro=Black");
   });
 });

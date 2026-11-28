@@ -8,7 +8,7 @@ import { useState, memo, useRef, useEffect } from "react";
 import corteImg from "@/assets/corte.jpg";
 import barbaImg from "@/assets/barba.jpg";
 import nevouImg from "@/assets/nevou.jpg";
-import luzesImg from "@/assets/luzes.jpg";
+import luzesPhotoAsset from "@/assets/luzes-nova.png.asset.json";
 import corte2Img from "@/assets/corte_2.jpg";
 import barba2Img from "@/assets/barba_2.jpg";
 import combo4Img from "@/assets/conbo_4.jpg";
@@ -26,10 +26,10 @@ const services = [
   { id: "2", name: "Barba", price: "R$ 25,00", image: barba2Img },
   { id: "3", name: "Combo Corte + Barba", price: "R$ 50,00", image: combo4Img },
   { id: "4", name: "Nevou", price: "R$ 100,00", image: nevouImg },
-  { id: "5", name: "Luzes", price: "R$ 70,00", image: luzesImg },
+  { id: "5", name: "Luzes", price: "R$ 70,00", image: luzesPhotoAsset.url },
   { id: "7", name: "Corte com pigmentação", price: "R$ 50,00", image: cortePigmentacaoImg },
   { id: "6", name: "Pezinho", price: "R$ 10,00", image: peImg },
-  { id: "8", name: "Botox", price: "A partir de R$ 50,00", image: botoxPhotoAsset.url },
+  { id: "8", name: "Botox (Desondulador)", price: "A partir de R$ 50,00", image: botoxPhotoAsset.url },
 ];
 
 function AnimatedBorderCard({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
