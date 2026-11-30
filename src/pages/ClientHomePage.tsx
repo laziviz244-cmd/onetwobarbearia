@@ -30,8 +30,8 @@ const services = [
   { id: "4", name: "Nevou", price: "R$ 100,00", image: nevouImg },
   { id: "5", name: "Luzes", price: "R$ 70,00", image: luzesPhotoAsset.url },
   { id: "7", name: "Corte com pigmentação", price: "R$ 50,00", image: cortePigmentacaoImg },
-  { id: "6", name: "Pezinho", price: "R$ 10,00", image: peImg },
   { id: "8", name: "Botox (Desondulador)", price: "A partir de R$ 50,00", image: botoxPhotoAsset.url },
+  { id: "6", name: "Pezinho", price: "R$ 10,00", image: peImg },
 ];
 
 function AnimatedBorderCard({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
