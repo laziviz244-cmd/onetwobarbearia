@@ -9,6 +9,7 @@ import corteImg from "@/assets/corte.jpg";
 import barbaImg from "@/assets/barba.jpg";
 import nevouImg from "@/assets/nevou.jpg";
 import luzesPhotoAsset from "@/assets/luzes-nova.png.asset.json";
+import corteSobrancelhaAsset from "@/assets/corte-sobrancelha.png.asset.json";
 import corte2Img from "@/assets/corte_2.jpg";
 import barba2Img from "@/assets/barba_2.jpg";
 import combo4Img from "@/assets/conbo_4.jpg";
@@ -22,7 +23,8 @@ import blackPhotoAsset from "@/assets/black-new.png.asset.json";
 import botoxPhotoAsset from "@/assets/botox.png.asset.json";
 
 const services = [
-  { id: "1", name: "Corte + Sobrancelha", price: "R$ 35,00", image: corte2Img },
+  { id: "1", name: "Corte", price: "R$ 30,00", image: corte2Img },
+  { id: "9", name: "Corte + Sobrancelha", price: "R$ 35,00", image: corteSobrancelhaAsset.url },
   { id: "2", name: "Barba", price: "R$ 25,00", image: barba2Img },
   { id: "3", name: "Combo Corte + Barba", price: "R$ 50,00", image: combo4Img },
   { id: "4", name: "Nevou", price: "R$ 100,00", image: nevouImg },
